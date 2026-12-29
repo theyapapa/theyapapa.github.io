@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Read RSS, Atom and JSON feeds as plain text</title>
+<meta name="description" content="Paste or open RSS, Atom or JSON Feed text and get one clean, searchable list. Combine feeds and export to Markdown or JSON.">
+<link rel="canonical" href="https://theyapapa.github.io/">
+<meta property="og:title" content="Read RSS, Atom and JSON feeds as plain text">
+<meta property="og:description" content="Paste or open feeds, combine them, search, and export to Markdown or JSON.">
+<meta property="og:url" content="https://theyapapa.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf33'/%3E%3Cpath d='M5 7h22v13H15l-6 6v-6H5z' fill='%23123c36'/%3E%3Cpath d='M9 11h14M9 15h9' stroke='%23ffcf33' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="in">
+<div class="say"><h1>Paste a feed. Read it in peace.</h1>
+<p>Works with RSS, Atom and JSON Feed. Add several and they become one list.</p></div>
+<div class="add">
+<label for="src">Feed text</label>
+<textarea id="src" rows="5" spellcheck="false" placeholder="<rss version=&quot;2.0&quot;>…"></textarea>
+<div class="acts"><button type="button" class="main" id="add">Add feed</button><label class="file" for="file">Open files</label><input type="file" id="file" multiple accept=".xml,.rss,.atom,.rdf,.json,.txt"><button type="button" id="sample">Try a sample</button></div>
+<p id="msg" role="status"></p>
+</div></div>
+</header>
+<main>
+<aside>
+<h2>Feeds</h2><p id="nofeeds">None yet.</p><ul id="feeds"></ul>
+<details open><summary>Why paste instead of a link?</summary>
+<p>Browsers stop one site from reading another unless that other site allows it, and most feeds do not. A page like this has no server to fetch them for you.</p>
+<p>Open the feed's address in a new tab and save the page, or copy its source, then add it here. If your browser downloads the feed, open that file.</p></details>
+</aside>
+<section aria-label="Posts">
+<div class="tools">
+<div class="grow"><label for="q">Search posts</label><input type="search" id="q" autocomplete="off"></div>
+<div><label for="sort">Sort by</label><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title</option></select></div>
+<div class="exp"><button type="button" id="md" disabled>Save Markdown</button><button type="button" id="js" disabled>Save JSON</button></div>
+</div>
+<p id="count" role="status"></p>
+<ol id="posts"></ol>
+<button type="button" id="more" hidden>Show more</button>
+</section>
+</main>
+<footer><p>Feeds stay in this tab and go away when you close it. Pictures, video and formatting are left out. <a href="https://github.com/theyapapa/theyapapa.github.io">Code on GitHub</a>, MIT license.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
